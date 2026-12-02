@@ -1,10 +1,11 @@
+import { globSync } from 'glob'; // eslint-disable-line n/no-unpublished-import
 import path from 'node:path';
 
+const files = {};
+globSync('./src/client/react/pages/**.jsx').forEach((elem) => { files[elem.substring(23, elem.length - 4)] = `./${elem}`; });
 
 export default {
-	entry: {
-		login: path.resolve(import.meta.dirname, 'src/client/react/pages/login.jsx'),
-	},
+	entry: files,
 	module: {
 		rules: [
 			{
