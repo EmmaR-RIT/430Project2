@@ -180,7 +180,7 @@ export default defineConfig([
 			'@stylistic/linebreak-style': ['warn', 'windows'],
 			'@stylistic/lines-between-class-members': ['warn', 'always'],
 			'@stylistic/max-len': ['warn', {
-				'code': 90,
+				'code': 120,
 				'tabWidth': 4,
 				'ignoreComments': true,
 				'ignoreUrls': true,

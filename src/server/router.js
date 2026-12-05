@@ -17,12 +17,15 @@ router.post('/login', requireSecure, requiresLogout, accountController.login);
 router.post('/signup', requireSecure, requiresLogout, accountController.signup);
 router.get('/logout', requiresLogin, accountController.logout);
 
-// GET routes for the app
+// Page GET routes for the app
 router.get('/home', requireSecure, requiresLogin, appController.homePage);
 router.get('/games', requireSecure, requiresLogin, appController.gamesPage);
 router.get('/submit', requireSecure, requiresLogin, appController.submitPage);
 router.get('/forums', requireSecure, requiresLogin, appController.forumsPage);
 router.get('/account', requireSecure, requiresLogin, appController.accountPage);
+
+// DB access routes
+router.get('/userAccount', requireSecure, requiresLogin, appController.getUserAccount);
 
 // Redirects to home if logged in or login page if not
 router.get('/', requireSecure, requiresLogout, accountController.loginPage);
