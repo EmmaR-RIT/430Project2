@@ -1,8 +1,12 @@
 import { globSync } from 'glob'; // eslint-disable-line n/no-unpublished-import
 import path from 'node:path';
 
+
+// Generates an object of all the entry files to be packed
 const files = {};
-globSync('./src/client/react/pages/**.jsx').forEach((elem) => { files[elem.substring(23, elem.length - 4)] = `./${elem}`; });
+const directory = path.resolve(import.meta.dirname, 'src/client/react/pages').substring(import.meta.dirname.length);
+globSync(`.${directory}/**.jsx`).forEach((elem) => { files[elem.substring(directory.length, elem.length - 4)] = `./${elem}`; });
+
 
 export default {
 	entry: files,
