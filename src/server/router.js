@@ -24,8 +24,11 @@ router.get('/submit', requireSecure, requiresLogin, appController.submitPage);
 router.get('/forums', requireSecure, requiresLogin, appController.forumsPage);
 router.get('/account', requireSecure, requiresLogin, appController.accountPage);
 
-// DB access routes
-router.get('/userAccount', requireSecure, requiresLogin, appController.getUserAccount);
+// Routes for account management
+router.get('/userAccount', requireSecure, requiresLogin, accountController.getUserAccount);
+router.post('/upgradeUser', requireSecure, requiresLogin, accountController.upgradeUser);
+router.post('/changeUsername', requireSecure, requiresLogin, accountController.changeUsername);
+router.post('/changePassword', requireSecure, requiresLogin, accountController.changePassword);
 
 // Redirects to home if logged in or login page if not
 router.get('/', requireSecure, requiresLogout, accountController.loginPage);

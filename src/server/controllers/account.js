@@ -49,3 +49,69 @@ export const signup = async (req, res) => {
 		return res.status(500).json({ error: 'A server error has occurred' });
 	}
 };
+
+// Get user account data from the database
+export const getUserAccount = async (req, res) => {
+	try {
+		const data = await Account.findOne({ _id: req.session.account._id }, { password: 0 }).lean().exec();
+		res.json(data);
+	}
+	catch (err) {
+		logger.error(`MongoDB error in getUserAccount: ${err}`);
+		res.status(500).json({ error: 'Error retrieving data' });
+	}
+};
+
+
+export const upgradeUser = async (req, res) => {
+	try {
+		await Account.updateOne({ _id: req.session.account._id }, { $set: { isPremium: true } }).exec();
+		res.json({ message: 'updated' });
+	}
+	catch (err) {
+		logger.error(`MongoDB error in upgradeUser: ${err}`);
+		res.status(500).json({ error: 'Error updating data' });
+	}
+};
+
+
+export const changeUsername = async (req, res) => {
+	if (!req.body.user1 || !req.body.user2) return res.status(400).json({ error: 'Both fields need to be filled' });
+	else if (req.body.user1 !== req.body.user2) return res.status(400).json({ error: 'Both fields need to match' });
+
+	try {
+		const users = await Account.findOne({ username: req.body.user1 }).lean().exec();
+		if (users) return res.status(400).json({ error: 'Username already in use' });
+	}
+	catch (err) {
+		logger.error(`MongoDB error in changeUsername: ${err}`);
+		return res.status(500).json({ error: 'Server error updating data' });
+	}
+
+	try {
+		await Account.updateOne({ _id: req.session.account._id }, { $set: { username: req.body.user1 } }).exec();
+		req.session.destroy();
+		return res.json({ message: 'updated' });
+	}
+	catch (err) {
+		logger.error(`MongoDB error in changeUsername: ${err}`);
+		return res.status(500).json({ error: 'Server error updating data' });
+	}
+};
+
+
+export const changePassword = async (req, res) => {
+	if (!req.body.pass1 || !req.body.pass2) return res.status(400).json({ error: 'Both fields need to be filled' });
+	else if (req.body.pass1 !== req.body.pass2) return res.status(400).json({ error: 'Both fields need to match' });
+
+	try {
+		const hash = await Account.generateHash(req.body.pass1);
+		await Account.updateOne({ _id: req.session.account._id }, { $set: { password: hash } }).exec();
+		req.session.destroy();
+		return res.json({ message: 'updated' });
+	}
+	catch (err) {
+		logger.error(`MongoDB error in changePassword: ${err}`);
+		return res.status(500).json({ error: 'Server error updating data' });
+	}
+};
