@@ -5,7 +5,7 @@ import { sendPost } from '../../utils';
 
 
 const AccountPage = () => {
-    const [user, setUser] = useState()
+    const [user, setUser] = useState();
     const [reload, setReload] = useState(false);
     const [usernameError, setUNError] = useState('');
     const [passwordError, setPWError] = useState('');

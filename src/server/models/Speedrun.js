@@ -18,7 +18,7 @@ const SpeedrunSchema = new mongoose.Schema({
 		set: sanitizeInput,
 	},
 	time: {
-		type: Number,
+		type: String,
 		min: 0,
 		required: true,
 	},
