@@ -44,6 +44,7 @@ SpeedrunSchema.statics.toAPI = (doc) => {
 		user: doc.user,
 		game: doc.game,
 		time: doc.time,
+		videoLink: doc.videoLink,
 	};
 };
 

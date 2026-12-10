@@ -38,7 +38,7 @@ const AccountPage = () => {
     const [passwordError, setPWError] = useState('');
 
     useEffect(() => {
-        fetch('/userAccount').then((res) => res.json()).then((json) => setUser(json));
+        fetch('/userAccount', { headers: { 'Accept': 'application/json' } }).then((res) => res.json()).then((json) => setUser(json));
     }, [reload])
 
     return (<>

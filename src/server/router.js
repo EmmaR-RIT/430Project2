@@ -30,8 +30,16 @@ router.post('/upgradeUser', requireSecure, requiresLogin, accountController.upgr
 router.post('/changeUsername', requireSecure, requiresLogin, accountController.changeUsername);
 router.post('/changePassword', requireSecure, requiresLogin, accountController.changePassword);
 
+// GET routes for speedrun data
+router.get('/getRuns', requireSecure, requiresLogin, appController.getRuns);
+router.get('/getRunsByGame', requireSecure, requiresLogin, appController.getRunsByGame);
+router.get('/getRunsByUser', requireSecure, requiresLogin, appController.getRunsByUser);
+
 // Redirects to home if logged in or login page if not
 router.get('/', requireSecure, requiresLogout, accountController.loginPage);
 
+// 404 not found routes
+router.post('/*wild', requireSecure, requiresLogin, appController.post404);
+router.get('/*wild', requireSecure, requiresLogin, appController.get404);
 
 export default router;
