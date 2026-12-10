@@ -75,6 +75,18 @@ export const upgradeUser = async (req, res) => {
 };
 
 
+export const cancelPremium = async (req, res) => {
+	try {
+		await Account.updateOne({ _id: req.session.account._id }, { $set: { isPremium: false } }).exec();
+		res.json({ message: 'updated' });
+	}
+	catch (err) {
+		logger.error(`MongoDB error in cancelPremium: ${err}`);
+		res.status(500).json({ error: 'Error updating data' });
+	}
+};
+
+
 export const changeUsername = async (req, res) => {
 	if (!req.body.user1 || !req.body.user2) return res.status(400).json({ error: 'Both fields need to be filled' });
 	else if (req.body.user1 !== req.body.user2) return res.status(400).json({ error: 'Both fields need to match' });

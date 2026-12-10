@@ -27,6 +27,7 @@ router.get('/account', requireSecure, requiresLogin, appController.accountPage);
 // Routes for account management
 router.get('/userAccount', requireSecure, requiresLogin, accountController.getUserAccount);
 router.post('/upgradeUser', requireSecure, requiresLogin, accountController.upgradeUser);
+router.post('/cancelPremium', requireSecure, requiresLogin, accountController.cancelPremium);
 router.post('/changeUsername', requireSecure, requiresLogin, accountController.changeUsername);
 router.post('/changePassword', requireSecure, requiresLogin, accountController.changePassword);
 

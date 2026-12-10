@@ -4,38 +4,12 @@ import { createRoot } from 'react-dom/client';
 import { sendPost } from '../../utils';
 
 
-const PremiumPanel = (props) => {
-    const [error, setError] = useState('');
-
-    if (!props.isPremium) return (
-        <section id='premiumUpgrade'>
-            <h2>Upgrade to Premium!</h2>
-            <h3>Get extra account benefits:</h3>
-            <ul>
-                <li>Unlimited speedrun uploads</li>
-                <li>Create forum posts</li>
-            </ul>
-            <button onClick={() => {
-                setError('');
-                sendPost('/upgradeUser', {}, () => setError('Server error; please try again later. You may need to log out and log back in.'), () => props.setReload(!props.reload));
-            }}>
-                Upgrade
-            </button>
-            <p>{error}</p>
-        </section>
-    );
-    else return (<section id='premiumUser'>
-        <h2>You are a Premium Member!</h2>
-        <p>Thank you for being a premium member</p>
-    </section>);
-}
-
-
 const AccountPage = () => {
     const [user, setUser] = useState()
     const [reload, setReload] = useState(false);
     const [usernameError, setUNError] = useState('');
     const [passwordError, setPWError] = useState('');
+    const [premError, setPremError] = useState('');
 
     useEffect(() => {
         fetch('/userAccount', { headers: { 'Accept': 'application/json' } }).then((res) => res.json()).then((json) => setUser(json));
@@ -43,6 +17,7 @@ const AccountPage = () => {
 
     return (<>
         <h1>Hello, {user?.username}</h1>
+        <a href='/logout' id='logoutButton'>Log Out</a>
 
         <form id='changeUsername'
             name='changeUsername'
@@ -99,8 +74,34 @@ const AccountPage = () => {
             <input type='submit' value='Change Password' />
             <p>{passwordError}</p>
         </form>
-
-        <PremiumPanel isPremium={user?.isPremium} reload={reload} setReload={setReload} />
+        {(!user?.isPremium) ?
+            (<section id='premiumUpgrade'>
+                <h2>Upgrade to Premium!</h2>
+                <h3>Get extra account benefits for only $1.99 a month:</h3>
+                <ul>
+                    <li>Unlimited speedrun uploads</li>
+                    <li>Create forum posts</li>
+                </ul>
+                <button onClick={() => {
+                    setPremError('');
+                    sendPost('/upgradeUser', {}, () => setPremError('Server error; please try again later. You may need to log out and log back in.'), () => setReload(!reload));
+                }}>
+                    Upgrade
+                </button>
+                <p>{premError}</p>
+            </section>)
+            :
+            (<section id='premiumUser'>
+                <h2>You are a Premium Member!</h2>
+                <p>Thank you for being a premium member</p>
+                <button onClick={() => {
+                    setPremError('');
+                    sendPost('/cancelPremium', {}, () => setPremError('Server error; please try again later. You may need to log out and log back in.'), () => setReload(!reload));
+                }}>
+                    Cancel Subscription
+                </button>
+            </section>)
+        }
     </>);
 };
 
