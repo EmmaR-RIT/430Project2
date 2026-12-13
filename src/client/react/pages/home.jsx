@@ -16,7 +16,7 @@ const RunSearchForm = ({ title, action, setRuns, setLoadErr }) => {
                 fetch(`${e.target.action}?q=${query}`, { headers: { 'Accept': 'application/json' } })
                     .then((res) => res.json()).then((json) => {
                         if (json.error) setLoadErr(json.error);
-                        setRuns(json.runs);
+                        else setRuns(json);
                     });
             }
             return false;
@@ -38,7 +38,7 @@ const HomePage = () => {
     useEffect(() => {
         fetch('/getRuns', { headers: { 'Accept': 'application/json' }, }).then((res) => res.json()).then((json) => {
             if (json.error) return setLoadErr(json.error);
-            return setRuns(json.runs);
+            return setRuns(json);
         })
     }, [])
 

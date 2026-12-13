@@ -10,16 +10,20 @@ const SubmitPage = () => {
     const [user, setUser] = useState();
     const [userRuns, setUserRuns] = useState([]);
     const [loadErr, setLoadErr] = useState();
+    const [submitErr, setSubmitErr] = useState();
     const [reload, setReload] = useState(false);
 
     useEffect(() => {
         fetch('/userAccount', { headers: { 'Accept': 'application/json' } }).then((res) => res.json()).then((json) => {
             setUser(json);
-            fetch(`/getRunsByUser?q=${user.username || ''}`, { headers: { 'Accept': 'application/json' } })
-                .then((res) => res.json()).then((json) => {
-                    if (json.error) setLoadErr(json.error);
-                    setUserRuns(json.runs);
-                });
+            if (user?.username) {
+                fetch(`/getRunsByUser?q=${user.username}`, { headers: { 'Accept': 'application/json' } })
+                    .then((res) => res.json()).then((json) => {
+                        if (json.error) setLoadErr(json.error);
+                        else setUserRuns(json);
+                    });
+            }
+            else setReload(!reload);
         });
     }, [reload])
     return (<>
@@ -30,13 +34,23 @@ const SubmitPage = () => {
                 name='runSubmission'
                 onSubmit={(e) => {
                     e.preventDefault();
+                    setSubmitErr('');
 
+                    const game = e.target.querySelector('#game').value;
+                    const time = e.target.querySelector('#time').value;
+                    const videoLink = e.target.querySelector('#video').value;
+
+                    if (!game || !time || !videoLink) setSubmitErr('Missing one or more fields');
+                    else sendPost(e.target.action, { user: user.username, game, time, videoLink, owner: user._id }, (err) => { setSubmitErr(err) });
+
+                    setReload(!reload);
                     return false;
                 }}
                 action='/submitRun'
                 method='POST'
             >
                 <h2>Submit a Speedrun</h2>
+                <p id='submitErr'>{submitErr || ''}</p>
                 <label htmlFor='game'>Game: </label>
                 <input id='game' type='text' name='game' placeholder='Game Name' />
                 <label htmlFor='time'>Time: </label>

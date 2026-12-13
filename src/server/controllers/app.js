@@ -3,7 +3,6 @@ import logger from '../logger.js';
 
 // Page get controllers
 export const homePage = (req, res) => { res.render('home'); };
-export const gamesPage = (req, res) => { res.render('games'); };
 export const submitPage = (req, res) => { res.render('submit'); };
 export const forumsPage = (req, res) => { res.render('forums'); };
 export const accountPage = (req, res) => { res.render('account'); };
@@ -46,6 +45,21 @@ export const getRunsByUser = async (req, res) => {
 	catch (err) {
 		logger.error(`MongoDB error in getRuns: ${err}`);
 		return res.status(500).json({ error: 'Server error updating data' });
+	}
+};
+
+
+export const submitRun = async (req, res) => {
+	if (!req.body.user || !req.body.game || !req.body.time || !req.body.videoLink || !req.body.owner) res.status(400).json({ error: 'Missing query parameters' });
+
+	try {
+		const newRun = new Speedrun(req.body);
+		await newRun.save();
+		return res.status(201).json({ message: 'Run submitted' });
+	}
+	catch (err) {
+		logger.error(`MongoDB error in submitRun: ${err}`);
+		return res.status(500).json({ error: 'Server error submitting data' });
 	}
 };
 

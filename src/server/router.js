@@ -19,7 +19,6 @@ router.get('/logout', requiresLogin, accountController.logout);
 
 // Page GET routes for the app
 router.get('/home', requireSecure, requiresLogin, appController.homePage);
-router.get('/games', requireSecure, requiresLogin, appController.gamesPage);
 router.get('/submit', requireSecure, requiresLogin, appController.submitPage);
 router.get('/forums', requireSecure, requiresLogin, appController.forumsPage);
 router.get('/account', requireSecure, requiresLogin, appController.accountPage);
@@ -35,6 +34,9 @@ router.post('/changePassword', requireSecure, requiresLogin, accountController.c
 router.get('/getRuns', requireSecure, requiresLogin, appController.getRuns);
 router.get('/getRunsByGame', requireSecure, requiresLogin, appController.getRunsByGame);
 router.get('/getRunsByUser', requireSecure, requiresLogin, appController.getRunsByUser);
+
+// submit run data
+router.post('/submitRun', requireSecure, requiresLogin, appController.submitRun);
 
 // Redirects to home if logged in or login page if not
 router.get('/', requireSecure, requiresLogout, accountController.loginPage);
