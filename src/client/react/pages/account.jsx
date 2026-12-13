@@ -80,7 +80,7 @@ const AccountPage = () => {
                 <h3>Get extra account benefits for only $1.99 a month:</h3>
                 <ul>
                     <li>Unlimited speedrun uploads</li>
-                    <li>Create forum posts</li>
+                    <li>Create discussion posts</li>
                 </ul>
                 <button onClick={() => {
                     setPremError('');
