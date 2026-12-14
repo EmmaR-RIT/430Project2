@@ -45,19 +45,25 @@ const handleSignup = (e) => {
 // Login form React component
 const LoginForm = () => {
     return (
-        <form id='loginForm'
-            name='loginForm'
-            onSubmit={handleLogin}
-            action='/login'
-            method='POST'
-            className='mainForm'
-        >
-            <label htmlFor='username'>Username: </label>
-            <input id='user' type='text' name='username' placeholder='username' />
-            <label htmlFor='pass'>Password: </label>
-            <input type='password' name='pass' id='pass' placeholder='password' />
-            <input type='submit' className='formSubmit' value='Sign in' />
-        </form>
+        <div className='section is-medium'>
+            <div className='hero'>
+                <h1 className='title'>Log In</h1>
+            </div>
+            <form id='loginForm'
+                name='loginForm'
+                onSubmit={handleLogin}
+                action='/login'
+                method='POST'
+                className='box'
+            >
+                <label className='label' htmlFor='username'>Username: </label>
+                <div className='control'><input className='input' id='user' type='text' name='username' placeholder='username' /></div>
+                <label className='label' htmlFor='pass'>Password: </label>
+                <div className='control'><input className='input' type='password' name='pass' id='pass' placeholder='password' /></div>
+                <div className='control'><input type='submit' className='button is-link' value='Sign in' /></div>
+            </form>
+            <p className='help is-danger' id='errorMessage'></p>
+        </div>
     );
 };
 
@@ -65,22 +71,27 @@ const LoginForm = () => {
 // Signup form React component
 const SignupForm = () => {
     return (
-        <form id='signupForm'
-            name='signupForm'
-            onSubmit={handleSignup}
-            action='/signup'
-            method='POST'
-            className='mainForm'
-        >
-            <label htmlFor='username'>Username: </label>
-            <input id='user' type='text' name='username' placeholder='username' />
-            <label htmlFor='pass'>Password: </label>
-            <input type='password' name='pass' id='pass' placeholder='password' />
-            <label htmlFor='pass2'>Password: </label>
-            <input type='password' name='pass2' id='pass2' placeholder='retype password' />
-            <input type='submit' className='formSubmit' value='Sign up' />
-        </form>
-
+        <div className='section is-medium'>
+            <div className='hero'>
+                <h1 className='title'>Sign Up</h1>
+            </div>
+            <form id='signupForm'
+                name='signupForm'
+                onSubmit={handleSignup}
+                action='/signup'
+                method='POST'
+                className='box'
+            >
+                <label className='label' htmlFor='username'>Username: </label>
+                <div className='control'><input className='input' id='user' type='text' name='username' placeholder='username' /></div>
+                <label className='label' htmlFor='pass'>Password: </label>
+                <div className='control'><input className='input' type='password' name='pass' id='pass' placeholder='password' /></div>
+                <label className='label' htmlFor='pass2'>Password: </label>
+                <div className='control'><input className='input' type='password' name='pass2' id='pass2' placeholder='retype password' /></div>
+                <div className='control'><input type='submit' className='button is-link' value='Sign up' /></div>
+            </form>
+            <p className='help is-danger' id='errorMessage'></p>
+        </div>
     );
 };
 

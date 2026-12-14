@@ -23,10 +23,11 @@ const RunSearchForm = ({ title, action, setRuns, setLoadErr }) => {
         }}
         action={action}
         method='GET'
+        className='navbar-item'
     >
-        <label htmlFor='query'>{title}: </label>
-        <input id='query' type='text' name='query' placeholder={title} />
-        <input type='submit' value='Search' />
+        <label className='label' htmlFor='query'>{title}: </label>
+        <div className='control'><input className='input' id='query' type='text' name='query' placeholder={title} /></div>
+        <input className='button is-link' type='submit' value='Search' />
     </form>);
 }
 
@@ -43,13 +44,21 @@ const HomePage = () => {
     }, [])
 
     return (<>
-        <h1>Speedrun Demonstrations Repository</h1>
-        <h2>Playing games fast, well, and honest.</h2>
-        <RunSearchForm title='Search by Game' action='/getRunsByGame' setRuns={setRuns} setLoadErr={setLoadErr} />
-        <RunSearchForm title='Search by User' action='/getRunsByUser' setRuns={setRuns} setLoadErr={setLoadErr} />
-        <span id='loadErr'>{loadErr || ''}</span>
-        <ul id='runs'>
-            {runs?.map((run) => <li><SpeedrunTile key={(run._id)} run={run} /></li>)}
+        <section className='hero'>
+            <div className='hero-body'>
+                <h1 className='title'>Speedrun Demonstrations Repository</h1>
+                <h2 className='subtitle'>Playing games fast, well, and honest.</h2>
+            </div>
+        </section>
+        <div className='section is-small'>
+            <div className='box navbar'>
+                <RunSearchForm title='Search by Game' action='/getRunsByGame' setRuns={setRuns} setLoadErr={setLoadErr} />
+                <RunSearchForm title='Search by User' action='/getRunsByUser' setRuns={setRuns} setLoadErr={setLoadErr} />
+            </div>
+            <span className='help is-danger' id='loadErr'>{loadErr || ''}</span>
+        </div>
+        <ul className=' section is-small grid is-gap-6' id='runs'>
+            {runs?.map((run) => <li className='cell'><SpeedrunTile key={run._id} run={run} /></li>)}
         </ul>
     </>);
 };
