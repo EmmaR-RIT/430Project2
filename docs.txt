@@ -1,0 +1,166 @@
+Documentation
+
+● What is the purpose of your application? What does it do?
+
+My application is a social platform for speedrunners to share their times and have discussions with others.
+It acts as a database of user submitted runs, and has a chatroom where you can make discussions that are available
+to chat with others while people are in the chatroom, and go away when they leave, allowing for an experience more
+like a real life conversation
+
+● How are you using React? What components do you have?
+
+I am using React to render everything other than the navbar. Each page is a component, and within the pages
+I have some components for reusable forms and a reusable component called SpeedrunTile, which displays the data
+of a submitted run.
+
+● What data are you storing in MongoDB?
+
+I am storing user accounts (username, password hash, whether they have premium), and user
+speedrun data submissions, which include the user, game, time, and a video link.
+
+● What is your profit model?
+
+There is a premium subscription that allows you to create new discussions and submit more than 3 runs.
+
+● What went right in the development of this project?
+
+I feel like overall I made a decent and functional app using the tech stack I was given.
+
+● What went wrong in the development of this project?
+
+I didn't really get enough time to work on it since I had to do all my work in the labs because I couldn't
+get MongoDB set up on my Linux computer.
+
+● What did you learn while developing this project?
+
+I learned how to use Socket.io and some stuff about login/auth flows and data storage. I also learned how to use MongoDB
+
+● If you were to continue, what would you do to improve your application?
+
+I really wanted to pivot a lot more into the chat thing, it kinda evolved out of what was originally going to be
+forums, but it was too late. If I were to continue, I would probably scrap everything else and pivot to the chat thing fully.
+
+● If you went above and beyond, how did you do so?
+
+I used Socket.io to create live chat rooms. I used the CSS framework Bulma to style my pages.
+
+● Did you build on DomoMaker or a class example? If so, what did you start from?
+
+I started somewhat from DomoMaker but I also redid a bunch of it to make it work for what I wanted
+
+● If you used any borrowed code or code fragments, where did you get them from? What do the code fragments do? Where are they in your code?
+
+I reused some of the code from domomaker throughout the login routes/page, but i did change/rewrite some of it. 
+I also used code for Winston loggers in the logger.js file, which was all wrote by me for a different project.
+
+● Did you use an AI tool for anything? If so, what for? Keep your prompts and what
+it gave you
+
+NO
+
+Endpoint Documentation
+
+URL: /login
+Supported Methods: GET, HEAD, POST
+Middleware: Requires Secure, Requires Logout
+POST Body Params: username, pass
+Description: Go to the login page and submit login data
+Return Type(s): HTML - GET, JSON - POST
+
+URL: /signup
+Supported Methods: POST
+Middleware: Requires Secure, Requires Logout
+POST Body Params: username, pass, pass2
+Description: Creates a new user account with the username and 2 matching passwords
+Return Type(s): JSON
+
+URL: /logout
+Supported Methods: GET, HEAD
+Middleware: Requires Login
+Description: Tells the server to destroy the current user session
+Return Type(s): JSON
+
+URL: /home
+Supported Methods: GET, HEAD
+Middleware: Requires Secure, Requires Login
+Description: Get the app home page
+Return Type(s): HTML
+
+URL: /submit
+Supported Methods: GET, HEAD, POST (POST not yet implemented)
+Middleware: Requires Secure, Requires Login
+POST Body Params: user, game, time, videoLink, accountID
+Description: Get the app page to submit speeduns and submit speedrun data
+Return Type(s): HTML - GET, JSON - POST
+
+URL: /forums
+Supported Methods: GET, HEAD
+Middleware: Requires Secure, Requires Login
+Description: Get the app page that gives access to forum posts
+Return Type(s): HTML
+
+URL: /account
+Supported Methods: GET, HEAD
+Middleware: Requires Secure, Requires Login
+Description: Get the app page for managing account data
+Return Type(s): HTML
+
+URL: /userAccount
+Supported Methods: GET, HEAD
+Middleware: Requires Secure, Requires Login
+Description: Gets the account data of the requesting session user from the database
+Return Type: JSON
+
+URL: /upgradeUser
+Supported Methods: POST
+Middleware: Requires Secure, Requires Login
+Description: Sets the user of the requesting session to have a premium account in the database
+Return Type: JSON
+
+URL: /cancelPremium
+Supported Methods: POST
+Middleware: Requires Secure, Requires Login
+Description: Sets the user of the requesting session to not have a premium account in the database
+Return Type: JSON
+
+URL: /changeUsername
+Supported Methods: POST
+POST Body Params: user1, user2
+Middleware: Requires Secure, Requires Login
+Description: Changes the username of the requesting session user in the database
+Return Type: JSON
+
+URL: /changePassword
+Supported Methods: POST
+POST Body Params: pass1, pass2
+Middleware: Requires Secure, Requires Login
+Description: Changes the password of the requesting session user in the database
+Return Type: JSON
+
+URL: /getRuns
+Supported Methods: GET, HEAD
+Middleware: Requires Secure, Requires Login
+Description: Gets all speedruns from the database
+Return Type: JSON
+
+URL: /getRunsByGame
+Supported Methods: GET, HEAD
+Query Params: q={game}
+Middleware: Requires Secure, Requires Login
+Description: Gets all speedruns from the database with the matching game title
+Return Type: JSON
+
+URL: /getRunsByUser
+Supported Methods: GET, HEAD
+Query Params: q={user}
+Middleware: Requires Secure, Requires Login
+Description: Gets all speedruns from the database with the matching user
+Return Type: JSON
+
+
+URL: /submitRun
+Supported Methods: POST
+POST Body Params: user, game, time, videoLink, owner(_id)
+Middleware: Requires Secure, Requires Login
+Description: Adds a Speedrun to the database
+Return Type: JSON
